@@ -1,0 +1,33 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.vinscanner.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.vinscanner.app'
+        minSdk 21
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // ใช้ debug key เพื่อให้ติดตั้งได้ทันที (ถ้าจะแจกจ่ายจริงให้เปลี่ยนเป็น keystore ของบริษัท)
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}
